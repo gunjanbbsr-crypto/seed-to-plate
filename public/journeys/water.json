@@ -1,0 +1,47 @@
+{
+  "id": "water",
+  "name": "Water",
+  "color": "#2563A8",
+  "reveal_art": "droplet",
+  "fallback_intro": "Meanwhile, every meal needs water. Here's how it reached you.",
+  "tagline": "Let's follow the water to your tap.",
+  "steps": [
+    {
+      "label": "The sky",
+      "title": "Rain falls",
+      "text": "Clouds drop rain on hills and fields. Some of it soaks into the ground.",
+      "art": "rain"
+    },
+    {
+      "label": "Rivers and lakes",
+      "title": "Collected",
+      "text": "Rainwater flows into rivers, lakes and reservoirs, or is stored deep underground.",
+      "art": "river"
+    },
+    {
+      "label": "Treatment plant",
+      "title": "Cleaned",
+      "text": "At a treatment plant, the water is filtered and cleaned so it is safe to use.",
+      "art": "dairy"
+    },
+    {
+      "label": "The pipes",
+      "title": "Pumped to you",
+      "text": "Pumps push the water through pipes under the streets, all the way to your home.",
+      "art": "pipes"
+    }
+  ],
+  "endings": {
+    "default": {
+      "intro": "",
+      "title": "…and out of your tap!",
+      "text": "Water is used to wash, cook and boil almost every meal, maybe yours too.",
+      "art": "tap",
+      "fun_fact": "The water in your glass may once have been rain, a river, or even a cloud."
+    }
+  },
+  "sources": [
+    "TO ADD: a source for each fact before launch"
+  ],
+  "reviewed_by": null
+}

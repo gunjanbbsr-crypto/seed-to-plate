@@ -1,0 +1,72 @@
+{
+  "id": "milk",
+  "name": "Milk",
+  "color": "#2563A8",
+  "reveal_art": "milk-glass",
+  "tagline": "Let's follow the milk from the farm to your plate.",
+  "steps": [
+    {
+      "label": "The farm",
+      "title": "Grass and water",
+      "text": "Cows and buffaloes eat grass and feed, and drink lots of water. Their bodies turn it into milk.",
+      "art": "cow-field"
+    },
+    {
+      "label": "Milking",
+      "title": "Time to milk",
+      "text": "Farmers milk the animals by hand or with a milking machine, usually in the morning and evening.",
+      "art": "pail"
+    },
+    {
+      "label": "Collection",
+      "title": "Kept cold",
+      "text": "The milk is cooled quickly and taken to a dairy in big chilled cans or tanker trucks.",
+      "art": "truck"
+    },
+    {
+      "label": "The dairy",
+      "title": "Heated to stay safe",
+      "text": "At the dairy, milk is heated for a short time to kill germs, then cooled and packed.",
+      "art": "dairy"
+    }
+  ],
+  "endings": {
+    "curd": {
+      "intro": "Curd is milk that friendly bacteria have thickened.",
+      "title": "…and onto your plate!",
+      "text": "A spoon of old curd was added to warm milk. Overnight, it set into thick curd.",
+      "art": "curd",
+      "fun_fact": "Curd tastes tangy because friendly bacteria turn the sugar in milk into an acid."
+    },
+    "paneer": {
+      "intro": "Paneer is made by curdling milk.",
+      "title": "…and onto your plate!",
+      "text": "Lemon juice was added to hot milk so it split. The soft lumps were pressed into paneer.",
+      "art": "paneer",
+      "fun_fact": "The watery liquid left after making paneer is called whey."
+    },
+    "chai": {
+      "intro": "Chai is tea leaves boiled with lots of milk.",
+      "title": "…and into your cup!",
+      "text": "The milk was boiled with tea leaves, sugar and sometimes ginger or cardamom.",
+      "art": "chai",
+      "fun_fact": "Milk tea is so loved in India that you can find a chai stall on almost every street."
+    },
+    "milk": {
+      "intro": "Every glass of milk started on a farm.",
+      "title": "…and into your glass!",
+      "text": "The packed milk travelled to a shop near you and then into your glass.",
+      "art": "milk-glass",
+      "fun_fact": "India produces more milk than any other country in the world."
+    },
+    "default": {
+      "intro": "Your meal began as milk.",
+      "title": "…and onto your plate!",
+      "text": "The milk was cooked and turned into the meal you had today.",
+      "art": "milk-glass",
+      "fun_fact": "India produces more milk than any other country in the world."
+    }
+  },
+  "sources": ["TO ADD: a source for each fact before launch"],
+  "reviewed_by": null
+}

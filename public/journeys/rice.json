@@ -1,0 +1,72 @@
+{
+  "id": "rice",
+  "name": "Rice",
+  "color": "#1E7A44",
+  "reveal_art": "rice-plant",
+  "tagline": "Let's follow the rice from the field to your plate.",
+  "steps": [
+    {
+      "label": "The nursery",
+      "title": "A tiny seed",
+      "text": "Farmers sprout rice seeds in a small, wet patch of soil. Soon they become baby rice plants.",
+      "art": "seedlings"
+    },
+    {
+      "label": "The field",
+      "title": "Growing in water",
+      "text": "The young plants are moved into fields full of water, called paddies. They grow there for a few months.",
+      "art": "paddy"
+    },
+    {
+      "label": "Harvest",
+      "title": "Golden and ready",
+      "text": "When the grains turn golden, the stalks are cut and beaten to shake the grains loose.",
+      "art": "harvest"
+    },
+    {
+      "label": "The mill",
+      "title": "Off with the husk",
+      "text": "At the rice mill, machines peel off the hard outer husk. Polishing it more makes white rice.",
+      "art": "mill"
+    }
+  ],
+  "endings": {
+    "dosa": {
+      "intro": "Dosa batter is mostly rice, ground with a little urad dal.",
+      "title": "…and onto your plate!",
+      "text": "The rice was soaked, ground with urad dal and spread thin on a hot pan.",
+      "art": "dosa",
+      "fun_fact": "Dosa batter rests overnight. Tiny microbes make it bubbly and a little sour."
+    },
+    "idli": {
+      "intro": "Idli batter is mostly rice, ground with a little urad dal.",
+      "title": "…and onto your plate!",
+      "text": "The rice was soaked, ground with urad dal and steamed in little round moulds.",
+      "art": "idli",
+      "fun_fact": "Idli batter rests overnight. Tiny microbes fill it with bubbles, which makes idlis soft and fluffy."
+    },
+    "poha": {
+      "intro": "Poha is rice that has been pressed flat.",
+      "title": "…and onto your plate!",
+      "text": "The rice was soaked, heated and pressed into thin flakes, then cooked with onion and spices.",
+      "art": "poha",
+      "fun_fact": "Poha is also called flattened rice or beaten rice, because the grains are pressed flat."
+    },
+    "rice": {
+      "intro": "Every grain on your plate grew on a rice plant.",
+      "title": "…and onto your plate!",
+      "text": "The rice was cooked in water until each grain became soft and fluffy.",
+      "art": "rice-bowl",
+      "fun_fact": "Rice is the everyday main food for billions of people around the world."
+    },
+    "default": {
+      "intro": "Your meal began as rice grains.",
+      "title": "…and onto your plate!",
+      "text": "The rice was cooked and turned into the meal you ate today.",
+      "art": "rice-bowl",
+      "fun_fact": "Rice is the everyday main food for billions of people around the world."
+    }
+  },
+  "sources": ["TO ADD: a source for each fact before launch"],
+  "reviewed_by": null
+}

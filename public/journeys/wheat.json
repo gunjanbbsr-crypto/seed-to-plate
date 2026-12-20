@@ -1,0 +1,65 @@
+{
+  "id": "wheat",
+  "name": "Wheat",
+  "color": "#9A6A12",
+  "reveal_art": "wheat-plant",
+  "tagline": "Let's follow the wheat from the field to your plate.",
+  "steps": [
+    {
+      "label": "Sowing",
+      "title": "Seeds in cool soil",
+      "text": "In India, farmers sow wheat seeds when the weather turns cool, around the start of winter.",
+      "art": "sowing"
+    },
+    {
+      "label": "The field",
+      "title": "Green to gold",
+      "text": "Over the winter the plants grow tall. By spring the ears of grain turn golden.",
+      "art": "wheat-field"
+    },
+    {
+      "label": "Harvest",
+      "title": "Cut and threshed",
+      "text": "The stalks are cut, and a machine called a thresher separates the grains from the straw.",
+      "art": "harvest"
+    },
+    {
+      "label": "The mill",
+      "title": "Ground into flour",
+      "text": "At the mill, the grains are crushed into flour. Whole wheat flour is called atta.",
+      "art": "mill"
+    }
+  ],
+  "endings": {
+    "roti": {
+      "intro": "Roti is made from atta, which is wheat flour.",
+      "title": "…and onto your plate!",
+      "text": "The atta was mixed with water, kneaded, rolled out and puffed up on a hot tawa.",
+      "art": "roti",
+      "fun_fact": "A roti puffs up because water in the dough turns into steam."
+    },
+    "pasta": {
+      "intro": "Pasta is made from wheat flour and water.",
+      "title": "…and onto your plate!",
+      "text": "Wheat flour and water were mixed into a dough, pressed into shapes and dried.",
+      "art": "pasta",
+      "fun_fact": "Most dried pasta is made from durum wheat, a very hard kind of wheat."
+    },
+    "bread": {
+      "intro": "Bread is made from wheat flour.",
+      "title": "…and onto your plate!",
+      "text": "The flour was mixed with water and yeast. The dough rose, then went into a hot oven.",
+      "art": "bread",
+      "fun_fact": "Yeast is a tiny living thing. It makes gas bubbles that help bread rise."
+    },
+    "default": {
+      "intro": "Your meal began as wheat grains.",
+      "title": "…and onto your plate!",
+      "text": "The wheat flour was mixed, shaped and cooked into the meal you ate today.",
+      "art": "roti",
+      "fun_fact": "Wheat flour becomes roti, bread, pasta, biscuits, cakes and much more."
+    }
+  },
+  "sources": ["TO ADD: a source for each fact before launch"],
+  "reviewed_by": null
+}

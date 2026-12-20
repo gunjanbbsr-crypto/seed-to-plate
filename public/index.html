@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed to Plate: where did your meal come from?</title>
+  <meta name="description" content="Tell us what you ate and follow its journey from the field to your plate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><path d='M13 23V11M13 13C13 8 9 5 4 5c0 5 4 8 9 8zM13 11c0-4 3-7 8-7 0 4-3 7-8 7z' fill='none' stroke='%231E7A44' stroke-width='2' stroke-linecap='round'/></svg>">
+</head>
+<body>
+<main class="app">
+
+  <!-- 1. Ask -->
+  <section id="screen-ask" class="screen">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1E7A44" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 23V11"/><path d="M13 13C13 8 9 5 4 5c0 5 4 8 9 8z"/><path d="M13 11c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>
+      <span>Seed to Plate</span>
+    </div>
+
+    <form id="ask-form" class="ask" autocomplete="off">
+      <div class="chips" role="group" aria-label="Which meal?">
+        <button type="button" class="chip" data-slot="breakfast">Breakfast</button>
+        <button type="button" class="chip" data-slot="lunch">Lunch</button>
+        <button type="button" class="chip" data-slot="dinner">Dinner</button>
+      </div>
+      <h1 id="question">What did you have for dinner today?</h1>
+      <div class="field">
+        <label for="dish">Just one dish is enough</label>
+        <input id="dish" name="dish" type="text" maxlength="60" placeholder="e.g. masala dosa" required>
+      </div>
+      <button id="go" class="btn btn-primary" type="submit">
+        <span id="go-label">Where did it come from?</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </button>
+      <p id="ask-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <div class="footer-hint">
+      <svg width="100%" height="40" viewBox="0 0 334 40" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M14 26 C 80 2, 130 38, 190 20 S 290 6, 318 22" stroke="#C9D8C4" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/><circle cx="14" cy="26" r="6" fill="#F2C14E"/><circle cx="318" cy="22" r="11" fill="#fff" stroke="#1F2A1F" stroke-width="2"/><circle cx="318" cy="22" r="5" fill="#E9B44C"/></svg>
+      <p>Try poha, pasta, paneer or chai</p>
+    </div>
+  </section>
+
+  <!-- 2. Reveal -->
+  <section id="screen-reveal" class="screen" hidden>
+    <button type="button" class="icon-btn back" data-back="ask" aria-label="Back">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+    </button>
+    <div class="reveal">
+      <p id="reveal-lead" class="muted lead"></p>
+      <div id="reveal-art" class="reveal-art"></div>
+      <h1 id="reveal-name" class="big-name"></h1>
+      <p id="reveal-intro" class="muted"></p>
+    </div>
+    <div class="actions-col">
+      <button id="start" type="button" class="btn btn-primary">
+        Start the journey
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </button>
+      <p id="reveal-count" class="muted small center"></p>
+    </div>
+  </section>
+
+  <!-- 3. Journey step (also used for the final stop) -->
+  <section id="screen-step" class="screen" hidden>
+    <div class="topbar">
+      <button type="button" class="icon-btn" id="step-back-top" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+      </button>
+      <div id="dots" class="dots" role="img"></div>
+      <span id="step-count" class="step-count"></span>
+    </div>
+
+    <div id="step-art" class="step-art"></div>
+
+    <div class="step-text">
+      <p id="step-label" class="eyebrow"></p>
+      <h1 id="step-title"></h1>
+      <p id="step-body"></p>
+    </div>
+
+    <div id="fact" class="fact" hidden>
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3a8 8 0 0 0-5 14.2V20h10v-2.8A8 8 0 0 0 14 3z"/><path d="M10 24h8"/></svg>
+      <p><strong>Did you know?</strong> <span id="fact-text"></span></p>
+    </div>
+
+    <div id="step-actions" class="actions-row">
+      <button id="step-back" type="button" class="btn btn-outline">Back</button>
+      <button id="step-next" type="button" class="btn btn-primary grow2">
+        Next stop
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </button>
+    </div>
+
+    <div id="end-actions" class="actions-row" hidden>
+      <button id="again" type="button" class="btn btn-primary grow2">Try another meal</button>
+      <button id="share" type="button" class="btn btn-outline">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5"/></svg>
+        Share
+      </button>
+    </div>
+    <p id="share-note" class="muted small center" role="status" hidden></p>
+  </section>
+
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

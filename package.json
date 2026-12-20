@@ -1,0 +1,16 @@
+{
+  "name": "seed-to-plate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
+    "db:local": "wrangler d1 execute seed-to-plate --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute seed-to-plate --remote --file=schema.sql",
+    "check": "node scripts/check-journeys.mjs",
+    "test:ai": "node scripts/test-classifier.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

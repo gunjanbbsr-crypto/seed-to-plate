@@ -1,0 +1,42 @@
+text,expected_ingredient,expected_ending
+masala dosa,rice,dosa
+plain dosa,rice,dosa
+idli sambar,rice,idli
+poha,rice,poha
+kanda poha,rice,poha
+chicken biryani,rice,rice
+veg pulao,rice,rice
+dal chawal,rice,rice
+dahi chawal,rice,rice
+khichdi,rice,rice
+jeera rice,rice,rice
+aloo paratha,wheat,roti
+aloo parata,wheat,roti
+chapati,wheat,roti
+roti sabzi,wheat,roti
+puri bhaji,wheat,roti
+butter naan,wheat,roti
+pasta,wheat,pasta
+spaghetti,wheat,pasta
+maggi,wheat,pasta
+white sauce pasta,wheat,pasta
+bread butter,wheat,bread
+toast,wheat,bread
+cheese sandwich,wheat,bread
+pizza,wheat,bread
+curd,milk,curd
+dahi,milk,curd
+yogurt,milk,curd
+lassi,milk,curd
+paneer butter masala,milk,paneer
+palak paneer,milk,paneer
+chai,milk,chai
+masala chai,milk,chai
+cutting chai,milk,chai
+a glass of milk,milk,milk
+haldi doodh,milk,milk
+omelette,none,
+chicken curry,none,
+apple,none,
+nothing,none,
+air,none,
