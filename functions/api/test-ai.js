@@ -40,8 +40,8 @@ export async function onRequestGet({ env }) {
     }
   }
 
-  const results = [];
-  for (const t of TEST_DISHES) {
+  // Ask about several dishes at once, so the whole test finishes in well under a minute.
+  async function check(t) {
     let got = "error";
     let ok = false;
     try {
@@ -51,7 +51,12 @@ export async function onRequestGet({ env }) {
     } catch (e) {
       got = "error: " + String(e.message).slice(0, 80);
     }
-    results.push({ text: t.text, got, want: t.ending ? `${t.ingredient} / ${t.ending}` : t.ingredient, ok });
+    return { text: t.text, got, want: t.ending ? `${t.ingredient} / ${t.ending}` : t.ingredient, ok };
+  }
+  const results = [];
+  const BATCH = 8;
+  for (let i = 0; i < TEST_DISHES.length; i += BATCH) {
+    results.push(...(await Promise.all(TEST_DISHES.slice(i, i + BATCH).map(check))));
   }
 
   const correct = results.filter((r) => r.ok).length;
