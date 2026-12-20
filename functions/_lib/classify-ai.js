@@ -10,9 +10,10 @@ import { CATALOG, INGREDIENTS, ALL_ENDINGS } from "./catalog.js";
 // Change these to try a different model.
 // Cloudflare retires models from time to time, so we try these in order.
 // You can also set a CF_MODEL variable in the Pages settings to force one.
+// (Dec 2026 test: gemma-4-26b got 88% of the test dishes right; glm-4.7-flash got about 12%,
+// so it isn't listed. If gemma is retired, the test page will show errors: pick a new model there.)
 export const CLOUDFLARE_MODELS = [
   "@cf/google/gemma-4-26b-a4b-it",
-  "@cf/zai-org/glm-4.7-flash",
 ];
 export const CLOUDFLARE_MODEL = CLOUDFLARE_MODELS[0];
 export const CLAUDE_MODEL = "claude-haiku-5-5";

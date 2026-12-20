@@ -102,7 +102,7 @@ The pictures in `art.js` are simple placeholders. To use a real illustration, pu
 
 ## Testing the AI
 
-Open `/api/test-ai` on your site. It sends the test dishes to the AI in 4 parts and shows which ones it got wrong and how long each took, without touching your meal log or saved matches. The last 10 dishes weren't used when writing the AI's instructions, so they're the fairest check. To compare models, add `?model=@cf/zai-org/glm-4.7-flash`. To test new instructions sooner than 6 hours later, run `DELETE FROM test_runs;` in the D1 console.
+Open `/api/test-ai` on your site. It sends the test dishes to the AI in 4 parts and shows which ones it got wrong and how long each took, without touching your meal log or saved matches. The last 10 dishes weren't used when writing the AI's instructions, so they're the fairest check. To compare models, add a model to `CLOUDFLARE_MODELS` and open the page with `?model=` followed by its name. To test new instructions sooner than 6 hours later, run `DELETE FROM test_runs;` in the D1 console.
 
 To change the model, edit the `CLOUDFLARE_MODELS` list at the top of `functions/_lib/classify-ai.js` (the first one that works is used), or add a `CF_MODEL` variable in the Pages project settings. Add new test dishes to both `tests/dishes.csv` and `functions/_lib/test-dishes.js`.
 
