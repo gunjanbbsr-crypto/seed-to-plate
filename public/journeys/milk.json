@@ -32,14 +32,14 @@
   ],
   "endings": {
     "curd": {
-      "intro": "Curd is milk that friendly bacteria have thickened.",
+      "intro": "Yogurt (also called curd) is milk that friendly bacteria have thickened.",
       "title": "…and onto your plate!",
-      "text": "A spoon of old curd was added to warm milk. Overnight, it set into thick curd.",
+      "text": "A spoon of yogurt was stirred into warm milk. After some hours, it set thick and creamy.",
       "art": "curd",
-      "fun_fact": "Curd tastes tangy because friendly bacteria turn the sugar in milk into an acid."
+      "fun_fact": "Yogurt tastes tangy because friendly bacteria turn the sugar in milk into an acid."
     },
     "paneer": {
-      "intro": "Paneer is made by curdling milk.",
+      "intro": "Paneer is a fresh cheese made by curdling milk.",
       "title": "…and onto your plate!",
       "text": "Lemon juice was added to hot milk so it split. The soft lumps were pressed into paneer.",
       "art": "paneer",
@@ -50,21 +50,21 @@
       "title": "…and into your cup!",
       "text": "The milk was boiled with tea leaves, sugar and sometimes ginger or cardamom.",
       "art": "chai",
-      "fun_fact": "Milk tea is so loved in India that you can find a chai stall on almost every street."
+      "fun_fact": "After water, tea is one of the most popular drinks in the world."
     },
     "milk": {
       "intro": "Every glass of milk started on a farm.",
       "title": "…and into your glass!",
       "text": "The packed milk travelled to a shop near you and then into your glass.",
       "art": "milk-glass",
-      "fun_fact": "India produces more milk than any other country in the world."
+      "fun_fact": "Milk is mostly water: almost nine tenths of every glass."
     },
     "default": {
       "intro": "Your meal began as milk.",
       "title": "…and onto your plate!",
       "text": "The milk was cooked and turned into the meal you had today.",
       "art": "milk-glass",
-      "fun_fact": "India produces more milk than any other country in the world."
+      "fun_fact": "Milk is mostly water: almost nine tenths of every glass."
     }
   },
   "sources": ["TO ADD: a source for each fact before launch"],

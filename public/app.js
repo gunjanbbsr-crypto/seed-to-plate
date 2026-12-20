@@ -83,10 +83,10 @@ function demoGuess(text) {
   const t = text.toLowerCase();
   const rules = [
     [/dosa/, "rice", "dosa"], [/idli/, "rice", "idli"], [/poha/, "rice", "poha"],
-    [/rice|biryani|pulao|khichdi|chawal/, "rice", "rice"],
+    [/rice|biryani|pulao|khichdi|chawal|sushi|risotto|paella/, "rice", "rice"],
     [/roti|chapati|paratha|parata|puri|naan/, "wheat", "roti"],
-    [/pasta|spaghetti|macaroni|noodle/, "wheat", "pasta"],
-    [/bread|toast|sandwich|pizza/, "wheat", "bread"],
+    [/pasta|spaghetti|macaroni|noodle|ramen|lasagna/, "wheat", "pasta"],
+    [/bread|toast|sandwich|pizza|bagel|croissant|burger/, "wheat", "bread"],
     [/curd|dahi|yogurt|lassi/, "milk", "curd"], [/paneer/, "milk", "paneer"],
     [/chai|tea/, "milk", "chai"], [/milk/, "milk", "milk"],
   ];

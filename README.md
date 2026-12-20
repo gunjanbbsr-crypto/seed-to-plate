@@ -40,7 +40,7 @@ scripts/                 `npm run check` and `npm run test:ai`
 2. **Cloudflare → Storage & databases → D1 → Create:** name it `seed-to-plate`. Open its **Console** and paste in everything from `schema.sql`, then run it.
 3. **Copy the database ID** from the D1 page into `wrangler.toml` (on GitHub, use the pencil icon to edit the file).
 4. **Cloudflare → Workers & Pages → Create → Pages → Connect to Git:** pick the repository. Leave the build command empty and set the output directory to `public`. Then deploy.
-5. Open `https://<your-project>.pages.dev` and try "masala dosa".
+5. Open `https://<your-project>.pages.dev` and try "spaghetti" or "fried rice".
 6. Open `https://<your-project>.pages.dev/api/test-ai` to see how well the AI handles the test dishes. They're split into 4 parts (links at the top of the page), because the free plan limits how many AI calls one page load can make. Each part runs at most once every 6 hours per model, to save your free allowance.
 
 **Recommended:** add a rate limiting rule for `/api/classify` (Cloudflare dashboard → your domain → Security → WAF), once you're on your own domain.
