@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "seed-to-plate"
-database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+database_id = "f737fe9e-c426-40db-a984-f3c06972fdf3"
 
 # Cloudflare Workers AI (free daily allowance). Used unless ANTHROPIC_API_KEY is set.
 [ai]
