@@ -120,7 +120,7 @@ export async function classifyWithCloudflare(text, ai, forced) {
   const models = forced ? [forced] : workingModel ? [workingModel] : CLOUDFLARE_MODELS;
   let lastErr;
   for (const model of models) {
-    for (const withSchema of [true, false, false]) {
+    for (const withSchema of [true, false]) {
       try {
         const out = await runCloudflare(ai, model, text, withSchema);
         if (!forced) workingModel = model;
@@ -168,9 +168,20 @@ export async function classifyWithClaude(text, apiKey, fetchImpl = fetch) {
 
 /* ---------- pick one ---------- */
 
+// Never keep a visitor waiting longer than this; after it they get the fallback journey.
+export const MAX_WAIT_MS = 12000;
+
+function withTimeout(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("AI took too long")), ms); }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 export async function classifyDish(text, env) {
-  if (env.ANTHROPIC_API_KEY) return classifyWithClaude(text, env.ANTHROPIC_API_KEY);
-  if (env.AI) return classifyWithCloudflare(text, env.AI, env.CF_MODEL);
+  if (env.ANTHROPIC_API_KEY) return withTimeout(classifyWithClaude(text, env.ANTHROPIC_API_KEY), MAX_WAIT_MS);
+  if (env.AI) return withTimeout(classifyWithCloudflare(text, env.AI, env.CF_MODEL), MAX_WAIT_MS);
   throw new Error("No AI configured: add the AI binding or an ANTHROPIC_API_KEY");
 }
 
