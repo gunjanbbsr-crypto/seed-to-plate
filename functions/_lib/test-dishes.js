@@ -1,4 +1,5 @@
 // Test dishes and the answer we expect. Same list as tests/dishes.csv.
+// The last 10 were NOT used when writing the AI instructions, so they show how it does on dishes it hasn't been tuned for.
 export const TEST_DISHES = [
  {
   "text": "masala dosa",
@@ -202,6 +203,56 @@ export const TEST_DISHES = [
  },
  {
   "text": "air",
+  "ingredient": "none",
+  "ending": ""
+ },
+ {
+  "text": "lemon rice",
+  "ingredient": "rice",
+  "ending": "rice"
+ },
+ {
+  "text": "pongal",
+  "ingredient": "rice",
+  "ending": "rice"
+ },
+ {
+  "text": "uttapam",
+  "ingredient": "rice",
+  "ending": ""
+ },
+ {
+  "text": "chole bhature",
+  "ingredient": "wheat",
+  "ending": "roti"
+ },
+ {
+  "text": "kulcha",
+  "ingredient": "wheat",
+  "ending": "roti"
+ },
+ {
+  "text": "veg burger",
+  "ingredient": "wheat",
+  "ending": "bread"
+ },
+ {
+  "text": "chaas",
+  "ingredient": "milk",
+  "ending": "curd"
+ },
+ {
+  "text": "kadak chai",
+  "ingredient": "milk",
+  "ending": "chai"
+ },
+ {
+  "text": "banana milkshake",
+  "ingredient": "milk",
+  "ending": "milk"
+ },
+ {
+  "text": "fish fry",
   "ingredient": "none",
   "ending": ""
  }

@@ -23,7 +23,7 @@ functions/               The server (runs on Cloudflare)
 
 schema.sql               Creates the database tables
 wrangler.toml            Cloudflare settings
-tests/dishes.csv         41 test dishes with the expected answer
+tests/dishes.csv         51 test dishes with the expected answer
 scripts/                 `npm run check` and `npm run test:ai`
 ```
 
@@ -41,7 +41,7 @@ scripts/                 `npm run check` and `npm run test:ai`
 3. **Copy the database ID** from the D1 page into `wrangler.toml` (on GitHub, use the pencil icon to edit the file).
 4. **Cloudflare → Workers & Pages → Create → Pages → Connect to Git:** pick the repository. Leave the build command empty and set the output directory to `public`. Then deploy.
 5. Open `https://<your-project>.pages.dev` and try "masala dosa".
-6. Open `https://<your-project>.pages.dev/api/test-ai` to see how well the AI handles the 41 test dishes. It runs at most once every 6 hours to save your free allowance.
+6. Open `https://<your-project>.pages.dev/api/test-ai` to see how well the AI handles the test dishes. They're split into 4 parts (links at the top of the page), because the free plan limits how many AI calls one page load can make. Each part runs at most once every 6 hours per model, to save your free allowance.
 
 **Recommended:** add a rate limiting rule for `/api/classify` (Cloudflare dashboard → your domain → Security → WAF), once you're on your own domain.
 
@@ -102,9 +102,9 @@ The pictures in `art.js` are simple placeholders. To use a real illustration, pu
 
 ## Testing the AI
 
-Open `/api/test-ai` on your site. It sends the 41 test dishes to the AI and shows which ones it got wrong, without touching your meal log or saved matches. To test new instructions sooner than 6 hours later, delete the last run with `DELETE FROM test_runs;` in the D1 console.
+Open `/api/test-ai` on your site. It sends the test dishes to the AI in 4 parts and shows which ones it got wrong and how long each took, without touching your meal log or saved matches. The last 10 dishes weren't used when writing the AI's instructions, so they're the fairest check. To compare models, add `?model=@cf/zai-org/glm-4.7-flash`. To test new instructions sooner than 6 hours later, run `DELETE FROM test_runs;` in the D1 console.
 
-To try a different model, change `CLOUDFLARE_MODEL` at the top of `functions/_lib/classify-ai.js`. Add new test dishes to both `tests/dishes.csv` and `functions/_lib/test-dishes.js`.
+To change the model, edit the `CLOUDFLARE_MODELS` list at the top of `functions/_lib/classify-ai.js` (the first one that works is used), or add a `CF_MODEL` variable in the Pages project settings. Add new test dishes to both `tests/dishes.csv` and `functions/_lib/test-dishes.js`.
 
 ## Privacy
 
