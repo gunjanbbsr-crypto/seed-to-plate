@@ -2,6 +2,7 @@
 // Runs the 41 test dishes through the AI and shows how many it got right.
 // Open it in a browser after deploying. To protect your free AI allowance,
 // it runs at most once every 6 hours and otherwise shows the last result.
+// (Runs where nothing worked, e.g. the AI was down, don't count.)
 // It never touches the meal log or the saved matches.
 
 import { classifyDish, modelName } from "../_lib/classify-ai.js";
@@ -30,7 +31,7 @@ td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #E5E8E3}.bad{backg
 }
 
 export async function onRequestGet({ env }) {
-  const last = await env.DB.prepare("SELECT * FROM test_runs ORDER BY id DESC LIMIT 1").first();
+  const last = await env.DB.prepare("SELECT * FROM test_runs WHERE correct > 0 ORDER BY id DESC LIMIT 1").first();
   if (last) {
     const ageHours = (Date.now() - Date.parse(last.created_at.replace(" ", "T") + "Z")) / 36e5;
     if (ageHours < HOURS_BETWEEN_RUNS) {

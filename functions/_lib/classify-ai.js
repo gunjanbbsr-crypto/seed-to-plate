@@ -8,7 +8,13 @@
 import { CATALOG, INGREDIENTS, ALL_ENDINGS } from "./catalog.js";
 
 // Change these to try a different model.
-export const CLOUDFLARE_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+// Cloudflare retires models from time to time, so we try these in order.
+// You can also set a CF_MODEL variable in the Pages settings to force one.
+export const CLOUDFLARE_MODELS = [
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/zai-org/glm-4.7-flash",
+];
+export const CLOUDFLARE_MODEL = CLOUDFLARE_MODELS[0];
 export const CLAUDE_MODEL = "claude-haiku-5-5";
 
 export function systemPrompt() {
@@ -75,24 +81,59 @@ export function cleanAnswer(out) {
 
 /* ---------- Cloudflare Workers AI (free) ---------- */
 
-export async function classifyWithCloudflare(text, ai) {
-  const result = await ai.run(CLOUDFLARE_MODEL, {
+function parseJSON(out) {
+  if (out && typeof out === "object") return out;
+  if (typeof out !== "string") return null;
+  // Some models think out loud first; take the last {...} block.
+  const blocks = out.match(/\{[^{}]*\}/g);
+  if (!blocks) return null;
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    try { return JSON.parse(blocks[i]); } catch {}
+  }
+  return null;
+}
+
+async function runCloudflare(ai, model, text, withSchema) {
+  const input = {
     messages: [
-      { role: "system", content: systemPrompt() + "\n\nReply with JSON only." },
+      { role: "system", content: systemPrompt() + "\n\nReply with one JSON object only, with the keys dish, is_food, ingredient, ending, match. No other text." },
       { role: "user", content: `<meal>${text}</meal>` },
     ],
-    response_format: { type: "json_schema", json_schema: ANSWER_SCHEMA },
-    max_tokens: 150,
+    max_tokens: 400,
     temperature: 0,
-  });
+  };
+  if (withSchema) input.response_format = { type: "json_schema", json_schema: ANSWER_SCHEMA };
+  const result = await ai.run(model, input);
+  const raw = result?.response ?? result?.choices?.[0]?.message?.content ?? result;
+  const out = parseJSON(raw);
+  if (!out) throw new Error("AI gave no JSON answer");
+  return out;
+}
 
-  let out = result?.response;
-  if (typeof out === "string") {
-    const m = out.match(/\{[\s\S]*\}/);
-    out = m ? JSON.parse(m[0]) : null;
+let workingModel = null; // remembered while this server instance is warm
+
+export async function classifyWithCloudflare(text, ai, forced) {
+  const models = forced ? [forced] : workingModel ? [workingModel] : CLOUDFLARE_MODELS;
+  let lastErr;
+  for (const model of models) {
+    for (const withSchema of [true, false]) {
+      try {
+        const out = await runCloudflare(ai, model, text, withSchema);
+        workingModel = model;
+        return cleanAnswer(out);
+      } catch (e) {
+        lastErr = e;
+        // A retired or unavailable model: no point retrying without the schema.
+        if (/deprecat|not found|5028|5007|No such model/i.test(String(e.message))) break;
+      }
+    }
   }
-  if (!out) throw new Error("AI gave no answer");
-  return cleanAnswer(out);
+  workingModel = null;
+  throw lastErr || new Error("No Cloudflare model worked");
+}
+
+export function currentCloudflareModel(env) {
+  return env?.CF_MODEL || workingModel || CLOUDFLARE_MODEL;
 }
 
 /* ---------- Claude (optional, paid) ---------- */
@@ -125,10 +166,10 @@ export async function classifyWithClaude(text, apiKey, fetchImpl = fetch) {
 
 export async function classifyDish(text, env) {
   if (env.ANTHROPIC_API_KEY) return classifyWithClaude(text, env.ANTHROPIC_API_KEY);
-  if (env.AI) return classifyWithCloudflare(text, env.AI);
+  if (env.AI) return classifyWithCloudflare(text, env.AI, env.CF_MODEL);
   throw new Error("No AI configured: add the AI binding or an ANTHROPIC_API_KEY");
 }
 
 export function modelName(env) {
-  return env.ANTHROPIC_API_KEY ? CLAUDE_MODEL : CLOUDFLARE_MODEL;
+  return env.ANTHROPIC_API_KEY ? CLAUDE_MODEL : currentCloudflareModel(env);
 }
